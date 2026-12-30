@@ -1,0 +1,377 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme:dark)">
+<title>الإضافي · نسخة محلية</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A84FF'/%3E%3Ctext x='32' y='44' font-size='34' font-family='-apple-system,sans-serif' fill='white' text-anchor='middle'%3E%D8%A5%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#F2F2F7; --card:#FFFFFF; --label:#0B0B0C; --label2:#6E6E73; --label3:#8E8E93;
+  --sep:rgba(60,60,67,.12); --fill:#F2F2F7; --fill2:#FAFAFC; --blue:#0A84FF; --blue-d:#0060DF;
+  --green:#248A3D; --orange:#C93400; --red:#D70015; --radius:20px;
+  --shadow:0 1px 2px rgba(0,0,0,.05),0 6px 22px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#000000; --card:#1C1C1E; --label:#FFFFFF; --label2:#A1A1A6; --label3:#8E8E93;
+    --sep:rgba(255,255,255,.11); --fill:#2C2C2E; --fill2:#242426; --blue:#0A84FF; --blue-d:#409CFF;
+    --green:#30D158; --orange:#FF9F0A; --red:#FF453A;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 26px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--label);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","SF Pro Text","Geeza Pro","Segoe UI",Tahoma,Arial,sans-serif;
+  font-size:15px; line-height:1.5; -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(env(safe-area-inset-bottom) + 28px);
+}
+h1,h2,h3,h4{margin:0;font-weight:800;letter-spacing:-.2px}
+p{margin:0}
+button{font-family:inherit;font-size:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input{font-family:inherit;font-size:inherit;color:inherit}
+.hide{display:none!important}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum";direction:ltr;unicode-bidi:isolate}
+
+/* ===== الهيدر ===== */
+.topbar{
+  position:sticky; top:0; z-index:30; display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:calc(env(safe-area-inset-top) + 12px) 16px 12px;
+  background:color-mix(in srgb,var(--bg) 82%,transparent);
+  backdrop-filter:saturate(180%) blur(20px); -webkit-backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid var(--sep);
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{
+  width:36px;height:36px;border-radius:11px;flex:0 0 auto;
+  background:linear-gradient(160deg,#0A84FF,#0057C8); color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:900;font-size:19px;
+  box-shadow:0 4px 12px rgba(10,132,255,.3);
+}
+.brand h1{font-size:17px;line-height:1.15}
+.brand .sub{font-size:11.5px;color:var(--label2);margin-top:1px}
+.topacts{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.pill{
+  display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;
+  padding:6px 10px;border-radius:999px;background:var(--fill);color:var(--label2);white-space:nowrap;
+}
+.pill.lock{background:color-mix(in srgb,var(--green) 14%,transparent);color:var(--green)}
+@media (max-width:420px){ .pill.lock span{display:none} }
+
+/* ===== الحاوية ===== */
+main{max-width:960px;margin:0 auto;padding:16px 16px 0}
+
+/* ===== تنبيه الخصوصية ===== */
+.privacy{
+  display:flex;gap:11px;align-items:flex-start;max-width:960px;margin:14px auto 0;padding:13px 15px;
+  border-radius:16px;background:color-mix(in srgb,var(--blue) 9%,var(--card));
+  border:1px solid color-mix(in srgb,var(--blue) 22%,transparent);
+}
+.privacy .ico{flex:0 0 auto;width:22px;height:22px;margin-top:1px;color:var(--blue)}
+.privacy b{display:block;font-size:13.5px;margin-bottom:2px}
+.privacy p{font-size:12.5px;color:var(--label2);line-height:1.6}
+
+/* ===== كارت ===== */
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:14px;border:1px solid var(--sep)}
+.card.tight{padding:0;overflow:hidden}
+.ctitle{font-size:13px;font-weight:800;color:var(--label2);margin:0 4px 10px;letter-spacing:.1px}
+
+/* ===== رفع الملف ===== */
+.drop{
+  border:2px dashed color-mix(in srgb,var(--blue) 40%,var(--sep)); border-radius:18px;
+  padding:34px 18px; text-align:center; background:color-mix(in srgb,var(--blue) 4%,var(--card));
+  transition:.18s; cursor:pointer;
+}
+.drop.over{background:color-mix(in srgb,var(--blue) 12%,var(--card));border-color:var(--blue);transform:scale(.995)}
+.drop .ic{width:52px;height:52px;margin:0 auto 12px;border-radius:16px;background:color-mix(in srgb,var(--blue) 14%,transparent);
+  display:flex;align-items:center;justify-content:center;color:var(--blue)}
+.drop h3{font-size:16.5px;margin-bottom:5px}
+.drop p{font-size:12.5px;color:var(--label2)}
+.drop .mini{font-size:11.5px;color:var(--label3);margin-top:10px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:12px 18px;border-radius:13px;font-weight:700;font-size:14.5px;
+  background:var(--fill);color:var(--label);transition:.15s;white-space:nowrap;
+}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--blue);color:#fff;box-shadow:0 4px 14px rgba(10,132,255,.28)}
+.btn.ghost{background:var(--fill);color:var(--blue)}
+.btn.danger{background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--red)}
+.btn.sm{padding:8px 13px;font-size:13px;border-radius:11px}
+.btn:disabled{opacity:.45;pointer-events:none}
+
+/* ===== تفاصيل ===== */
+details{border-radius:14px;background:var(--fill2);padding:0;margin-top:14px;border:1px solid var(--sep)}
+details summary{padding:12px 15px;font-size:13px;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"‹";color:var(--label3);transform:rotate(-90deg);font-size:16px}
+details[open] summary::after{transform:rotate(90deg)}
+details .body{padding:0 15px 14px;font-size:12.5px;color:var(--label2);line-height:1.8}
+details code{background:var(--fill);padding:1px 6px;border-radius:6px;font-size:11.5px;color:var(--label)}
+
+/* ===== التابات ===== */
+.seg{display:flex;gap:3px;background:var(--fill);padding:3px;border-radius:13px;margin-bottom:14px}
+.seg button{flex:1;padding:9px 8px;border-radius:10px;font-size:13.5px;font-weight:700;color:var(--label2);transition:.15s}
+.seg button.on{background:var(--card);color:var(--label);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+
+/* ===== ملف ===== */
+.filebar{display:flex;align-items:center;gap:12px}
+.filebar .fi{width:40px;height:40px;border-radius:11px;background:color-mix(in srgb,var(--green) 14%,transparent);color:var(--green);
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.filebar .fn{font-weight:800;font-size:14px;word-break:break-all}
+.filebar .fm{font-size:12px;color:var(--label2);margin-top:2px}
+.filebar .fx{margin-inline-start:auto;flex:0 0 auto}
+
+/* ===== الفترة ===== */
+.period{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.datefield{display:flex;align-items:center;gap:7px;background:var(--fill);border-radius:12px;padding:9px 12px}
+.datefield label{font-size:11.5px;color:var(--label2);font-weight:700}
+.datefield input{border:0;background:none;font-size:13.5px;font-weight:700;width:118px;outline:none;color:var(--label)}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.chip{padding:7px 12px;border-radius:999px;background:var(--fill);font-size:12.5px;font-weight:700;color:var(--label2)}
+.chip.on{background:var(--blue);color:#fff}
+
+/* ===== KPI ===== */
+.kpi{padding:20px 18px}
+.kpi .lbl{font-size:12.5px;color:var(--label2);font-weight:700}
+.kpi .big{font-size:46px;font-weight:900;letter-spacing:-1.5px;line-height:1.1;margin-top:2px;display:flex;align-items:baseline;gap:7px}
+.kpi .big small{font-size:14px;font-weight:700;color:var(--label2);letter-spacing:0}
+.kpi .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px;text-align:center}
+.kpi .grid div{background:var(--fill2);border-radius:13px;padding:10px 6px}
+.kpi .grid b{display:block;font-size:17px;font-weight:800}
+.kpi .grid span{font-size:11px;color:var(--label2);font-weight:600}
+@media (max-width:520px){ .kpi .grid{grid-template-columns:repeat(2,1fr)} .kpi .big{font-size:40px} }
+
+/* ===== بحث ===== */
+.search{display:flex;align-items:center;gap:8px;background:var(--fill);border-radius:12px;padding:9px 12px;margin-bottom:12px}
+.search input{border:0;background:none;outline:none;width:100%;font-size:14px;color:var(--label)}
+.search svg{color:var(--label3);flex:0 0 auto}
+
+/* ===== قوائم ===== */
+.list{display:flex;flex-direction:column}
+.row{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--sep);cursor:pointer;transition:.12s}
+.row:last-child{border-bottom:0}
+.row:active{background:var(--fill2)}
+.row .nm{font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.row .cd{font-size:11.5px;color:var(--label3);font-weight:600;margin-top:1px}
+.row .mid{min-width:0;flex:1}
+.row .vals{display:flex;gap:14px;text-align:center;flex:0 0 auto}
+.row .vals div{min-width:44px}
+.row .vals b{display:block;font-size:14.5px;font-weight:800}
+.row .vals span{font-size:10.5px;color:var(--label3);font-weight:600}
+.row .chev{color:var(--label3);flex:0 0 auto;font-size:18px}
+.tag{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:6px;background:var(--fill);color:var(--label2)}
+.tag.iq{background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue)}
+.tag.ex{background:color-mix(in srgb,var(--orange) 16%,transparent);color:var(--orange)}
+.tag.warn{background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--red)}
+@media (max-width:520px){
+  .row{padding:11px 14px}
+  .row .vals{gap:10px}
+  .row .vals div{min-width:38px}
+}
+
+/* ===== أشرطة ===== */
+.bars{display:flex;flex-direction:column;gap:10px}
+.brow{display:grid;grid-template-columns:100px 1fr 54px;gap:10px;align-items:center}
+.brow .bn{font-size:12.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track{height:9px;border-radius:99px;background:var(--fill);overflow:hidden}
+.track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#0A84FF,#4AA8FF)}
+.brow .bv{font-size:12.5px;font-weight:800;text-align:left}
+@media (max-width:520px){ .brow{grid-template-columns:76px 1fr 44px} }
+
+/* ===== جدول ===== */
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{font-size:11.5px;color:var(--label3);font-weight:700;text-align:right;padding:10px 14px;background:var(--fill2);border-bottom:1px solid var(--sep)}
+.tbl td{padding:10px 14px;border-bottom:1px solid var(--sep)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .l{text-align:left}
+.tbl .num{font-weight:700}
+
+/* ===== إعدادات ===== */
+.field{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--sep)}
+.field:last-child{border-bottom:0}
+.field .fl{font-size:13.5px;font-weight:700}
+.field .fh{font-size:11.5px;color:var(--label2);margin-top:2px}
+.field input{width:96px;padding:9px 11px;border-radius:10px;border:1px solid var(--sep);background:var(--fill2);text-align:center;font-weight:800;font-size:14px;outline:none}
+
+/* ===== شيت الموظف ===== */
+.sheetwrap{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.42);backdrop-filter:blur(2px)}
+.sheet{background:var(--card);width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;
+  padding:0 0 calc(env(safe-area-inset-bottom) + 18px);animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
+@media (min-width:721px){
+  .sheetwrap{align-items:center;padding:24px}
+  .sheet{border-radius:22px;max-height:88vh}
+}
+.sheet .sh{position:sticky;top:0;z-index:2;background:var(--card);padding:16px 18px 12px;border-bottom:1px solid var(--sep);
+  display:flex;align-items:flex-start;gap:10px}
+.sheet .sh h2{font-size:19px;line-height:1.25}
+.sheet .sh .sub{font-size:12px;color:var(--label2);margin-top:2px}
+.sheet .x{margin-inline-start:auto;width:32px;height:32px;border-radius:50%;background:var(--fill);color:var(--label2);
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto;font-size:17px;font-weight:700}
+.sheet .body{padding:16px 18px}
+.bigot{display:flex;align-items:baseline;gap:8px}
+.bigot b{font-size:40px;font-weight:900;letter-spacing:-1.2px}
+.bigot span{font-size:13px;color:var(--label2);font-weight:700}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;text-align:center}
+.mini div{background:var(--fill2);border-radius:13px;padding:10px 6px}
+.mini b{display:block;font-size:16px;font-weight:800}
+.mini span{font-size:11px;color:var(--label2);font-weight:600}
+.days{margin-top:16px;border:1px solid var(--sep);border-radius:14px;overflow:hidden}
+.drow{display:grid;grid-template-columns:1.3fr 1fr 52px;gap:8px;padding:9px 13px;border-bottom:1px solid var(--sep);font-size:12.5px;align-items:center}
+.drow:last-child{border-bottom:0}
+.drow .d{font-weight:700}
+.drow .d small{display:block;font-size:10.5px;color:var(--label3);font-weight:600;margin-top:1px}
+.drow .t{color:var(--label2);font-size:11.5px}
+.drow .h{text-align:left;font-weight:800}
+.sal{margin-top:16px;background:var(--fill2);border-radius:14px;padding:14px}
+.sal .line{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0}
+.sal .line .k{font-size:12.5px;color:var(--label2);font-weight:700}
+.sal input{width:130px;padding:9px 11px;border-radius:10px;border:1px solid var(--sep);background:var(--card);text-align:center;font-weight:800;font-size:14px;outline:none}
+.sal .pay{display:flex;align-items:baseline;justify-content:space-between;margin-top:10px;padding-top:12px;border-top:1px solid var(--sep)}
+.sal .pay b{font-size:24px;font-weight:900}
+.sal .pay span{font-size:12px;color:var(--label2);font-weight:700}
+
+/* ===== تنبيهات ===== */
+.note{display:flex;gap:9px;align-items:flex-start;background:color-mix(in srgb,var(--orange) 10%,var(--card));
+  border:1px solid color-mix(in srgb,var(--orange) 26%,transparent);border-radius:13px;padding:11px 13px;font-size:12.5px;color:var(--label);line-height:1.6}
+.note.err{background:color-mix(in srgb,var(--red) 9%,var(--card));border-color:color-mix(in srgb,var(--red) 26%,transparent)}
+.empty{text-align:center;padding:26px 14px;color:var(--label2);font-size:13px}
+
+/* ===== توست ===== */
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 22px);transform:translate(-50%,14px);
+  background:rgba(20,20,22,.94);color:#fff;padding:11px 18px;border-radius:13px;font-size:13px;font-weight:600;
+  opacity:0;pointer-events:none;transition:.2s;z-index:90;max-width:88vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ===== طباعة ===== */
+#printArea{display:none}
+@media print{
+  body{background:#fff!important;padding:0!important}
+  .topbar,.privacy,main,#sheetWrap,#toast{display:none!important}
+  #printArea{display:block!important;padding:0;color:#000;font-size:12px}
+  @page{size:A4;margin:12mm}
+  #printArea .ph{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:14px}
+  #printArea .ph h1{font-size:19px}
+  #printArea .ph div{font-size:11px;color:#444}
+  #printArea table{width:100%;border-collapse:collapse;margin-bottom:14px}
+  #printArea th{background:#eee;font-size:11px;text-align:right;padding:6px 8px;border:1px solid #bbb}
+  #printArea td{padding:5px 8px;border:1px solid #ccc;font-size:11px}
+  #printArea .sum{margin-bottom:14px;border:1px solid #bbb;border-radius:8px;padding:10px 12px}
+  #printArea .sum b{font-size:22px}
+  #printArea .kv{display:flex;gap:16px;flex-wrap:wrap;font-size:11px;margin-top:6px;color:#333}
+  #printArea .ft{margin-top:16px;border-top:1px solid #bbb;padding-top:6px;font-size:10px;color:#666;display:flex;justify-content:space-between}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">إ</div>
+    <div>
+      <h1>الإضافي</h1>
+      <div class="sub">نسخة محلية · الملف على جهازك</div>
+    </div>
+  </div>
+  <div class="topacts">
+    <span class="pill lock" title="مفيش أي بيانات بتترفع على النت">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>
+      <span>محلي بالكامل</span>
+    </span>
+    <button id="btnWipe" class="btn ghost sm hide">مسح البيانات</button>
+  </div>
+</header>
+
+<div class="privacy" id="privacyBar">
+  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6l7-3z"/><path d="M9.5 12.2l1.8 1.8 3.4-3.6"/></svg>
+  <div>
+    <b>بياناتك محلية بالكامل</b>
+    <p>الملف بيتقرا جوه متصفحك على جهازك — مش بيترفع لأي سيرفر ومفيش أي حاجة بتتخزن. أول ما تقفل الصفحة أو تضغط «مسح البيانات» كل حاجة تتمسح من الذاكرة.</p>
+  </div>
+</div>
+
+<main>
+  <!-- ===== رفع الملف ===== -->
+  <section id="scUpload">
+    <div class="card">
+      <div class="drop" id="drop">
+        <div class="ic">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4"/><path d="M7.5 8.5L12 4l4.5 4.5"/><path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg>
+        </div>
+        <h3>ارفع ملف الإضافي</h3>
+        <p>إكسل (xlsx / xls) أو CSV — أو اسحب الملف هنا</p>
+        <div class="mini">الملف بيتقرا على جهازك بس، ومش بيتبعت لأي مكان</div>
+      </div>
+      <input type="file" id="fileIn" accept=".xlsx,.xls,.csv" class="hide">
+      <div class="acts">
+        <button class="btn primary" id="btnPick">اختار الملف</button>
+        <button class="btn ghost" id="btnDemo">جرّب ببيانات تجريبية</button>
+      </div>
+
+      <details>
+        <summary>إيه شكل الملف المطلوب؟</summary>
+        <div class="body">
+          تاب التسجيل لازم يكون فيه صف عناوين فيه <code>الاسم</code>، ومعاه أعمدة <code>التاريخ</code> · <code>دخول</code> · <code>خروج</code>، ويستحسن <code>الكود</code> · <code>الوردية</code> · <code>الجنسية</code> · <code>الحالة</code>.
+          الصفوف اللي حالتها «محذوف» أو اللي ناقصها وقت دخول أو خروج بتتجاهل — زي التطبيق الحالي بالظبط.<br>
+          تاب تاني اسمه <code>الموظفون</code> (اختياري) فيه <code>الكود</code> و<code>الجنسية</code> بيكمّل جنسية أي صف ناقصة.
+          لو الملف فيه أكتر من تاب، التطبيق بيختار التاب اللي فيه أكبر عدد سجلات صالحة.
+        </div>
+      </details>
+
+      <details>
+        <summary>إيه اللي بيتحسب؟ (نفس قواعد التطبيق الحالي)</summary>
+        <div class="body">
+          الساعات = الخروج − الدخول (والوردية اللي بتعدي منتصف الليل بتتحسب صح).<br>
+          الإضافي = الساعات الزايدة عن <b>8,5 ساعة للعراقي</b> و<b>10 ساعات للمصري</b>، ويوم <b>الجمعة كله إضافي</b>.<br>
+          أجر الساعة = الراتب الأساسي ÷ 30 ÷ ساعات الوردية، وقيمة الإضافي = الساعات × 1,5 × أجر الساعة.<br>
+          الفترة الافتراضية من 26 الشهر اللي فات لحد 25 الشهر ده.
+        </div>
+      </details>
+    </div>
+
+    <div class="card hide" id="errCard"></div>
+  </section>
+
+  <!-- ===== البيانات ===== -->
+  <section id="scData" class="hide">
+    <div class="card">
+      <div class="filebar">
+        <div class="fi">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>
+        </div>
+        <div style="min-width:0">
+          <div class="fn" id="fName">—</div>
+          <div class="fm" id="fMeta">—</div>
+        </div>
+        <button class="btn ghost sm fx" id="btnChange">تغيير الملف</button>
+      </div>
+    </div>
+
+    <nav class="seg" id="tabs">
+      <button data-tab="summary" class="on">الملخص</button>
+      <button data-tab="report">تقرير الفترة</button>
+      <button data-tab="settings">القواعد</button>
+    </nav>
+
+    <div id="tabSummary"></div>
+    <div id="tabReport" class="hide"></div>
+    <div id="tabSettings" class="hide"></div>
+  </section>
+</main>
+
+<div id="sheetWrap" class="sheetwrap hide"></div>
+<div id="toast"></div>
+<div id="printArea"></div>
+
+<script src="xlsx.full.min.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
